@@ -17,6 +17,18 @@
 - Cypress: runs the steps in a browser and sends the API requests
 - They are connected by `@badeball/cypress-cucumber-preprocessor`
 
+## Page Object Model (POM)
+`cypress/support/pages/` has one class for each page. It holds the selectors and the actions of that page.
+The step definitions call these classes, so a change in the UI is fixed in one place.
+- Shared: `BasePage` (open a page), `ListPage` (search, sort, table), `FormPage` (inputs, dropdowns, errors), `LoginPage`, `ConfirmDialog`, `AdminMenu`
+- Access: `ClientHeader`, `AdminMenu`
+- Categories: `CategoryFormPage`
+- Plants: `PlantsPage`, `PlantFormPage`
+- Sales: `SalesPage`, `SellPlantPage`
+- Users and Dashboard: `DashboardPage`, `AdminMenu`
+- Client: `RegisterPage`, `CatalogPage`, `BuyPlantPage`, `PurchasesPage`
+- The general steps such as `the element "#buy-button" is shown` take the selector from the feature file.
+
 ## Before running
 - Java, MySQL 8.0 and Node.js installed
 - The application running on http://localhost:8080 (`npm run app` starts the Task 3 jar in `resources/`)

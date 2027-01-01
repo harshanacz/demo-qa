@@ -1,24 +1,24 @@
 const { Given, Then } = require('@badeball/cypress-cucumber-preprocessor');
-
-const tid = (id) => cy.get(`[data-testid="${id}"]`);
+const header = require('../pages/ClientHeader');
+const adminMenu = require('../pages/AdminMenu');
 
 Then('the header is for a Guest', () => {
-  tid('header-login').should('be.visible');
-  tid('header-register').should('be.visible');
-  tid('header-username').should('not.exist');
-  tid('header-my-purchases').should('not.exist');
-  tid('header-logout').should('not.exist');
+  header.loginLink().should('be.visible');
+  header.registerLink().should('be.visible');
+  header.username().should('not.exist');
+  header.myPurchasesLink().should('not.exist');
+  header.logoutLink().should('not.exist');
 });
 Then('the header is for the Client {string}', (name) => {
-  tid('header-username').should('have.text', name);
-  tid('header-my-purchases').should('be.visible');
-  tid('header-logout').should('be.visible');
-  tid('header-login').should('not.exist');
-  tid('header-register').should('not.exist');
+  header.username().should('have.text', name);
+  header.myPurchasesLink().should('be.visible');
+  header.logoutLink().should('be.visible');
+  header.loginLink().should('not.exist');
+  header.registerLink().should('not.exist');
 });
 Then('these menu items open these pages', (table) => {
   table.raw().forEach(([label, path]) => {
-    cy.contains('#admin-menu a', label).click();
+    adminMenu.clickItem(label);
     cy.location('pathname').should('eq', path);
   });
 });
