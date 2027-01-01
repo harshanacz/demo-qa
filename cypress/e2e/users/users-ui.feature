@@ -4,6 +4,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
   Background:
     Given I am logged in to the Admin app
 
+  # Check that the user list shows the right columns, status badges and action buttons.
   Scenario: TC_USER_UI_01 Verify user list columns and badges
     Given the account nimal_01 is "Inactive"
     When I open "/admin/users"
@@ -14,6 +15,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     And the element "#users-body .status-active" contains "Active"
     And the element "#users-body .status-inactive" contains "Inactive"
 
+  # Check that users can be searched by username and by email.
   Scenario: TC_USER_UI_02 Verify search users
     When I open "/admin/users"
     And I search the user list for "NIMAL"
@@ -21,6 +23,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     When I search the user list for "qatraining"
     Then column 1 of the users table is "user" in order
 
+  # Check that the status filter works for All, Active and Inactive.
   Scenario: TC_USER_UI_03 Verify filter by status
     Given the account nimal_01 is "Active"
     When I open "/admin/users"
@@ -35,6 +38,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     And I click the "user-search-button" button
     Then column 1 of the users table is "user,nimal_01" in any order
 
+  # Check that the newest user is first, and the Username header sorts up and down.
   Scenario: TC_USER_UI_04 Verify default sort and username sort
     When I open "/admin/users"
     Then column 1 of the users table is "nimal_01,user" in order
@@ -43,11 +47,13 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     When I click the "Username" column header
     Then column 1 of the users table is "user,nimal_01" in order
 
+  # Check that "No users found" is shown when a search has no matches.
   Scenario: TC_USER_UI_05 Verify no users message
     When I open "/admin/users"
     And I search the user list for "zzzzzz"
     Then the users table shows "No users found"
 
+  # Check that Deactivate shows a confirmation box and changes nothing before OK is clicked.
   Scenario: TC_USER_UI_06 Verify deactivate confirmation prompt
     Given the account nimal_01 is "Active"
     When I open "/admin/users"
@@ -57,6 +63,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     And the element "[data-testid='confirm-cancel']" is shown
     And the account nimal_01 has status "ACTIVE"
 
+  # Check that clicking OK deactivates the user and shows the Inactive badge.
   Scenario: TC_USER_UI_07 Verify deactivate confirmed
     Given the account nimal_01 is "Active"
     When I open "/admin/users"
@@ -66,6 +73,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     And the row of "nimal_01" contains "Inactive"
     And the row of "nimal_01" contains "Activate"
 
+  # Check that clicking Cancel keeps the user active. Fails because of BUG-009.
   Scenario: TC_USER_UI_08 Verify deactivate cancelled
     Given the account nimal_01 is "Active"
     When I open "/admin/users"
@@ -76,6 +84,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     Then the row of "nimal_01" contains "Deactivate"
     And the account nimal_01 has status "ACTIVE"
 
+  # Check that activating a user works at once, without a confirmation box.
   Scenario: TC_USER_UI_09 Verify activate without confirmation
     Given the account nimal_01 is "Inactive"
     When I open "/admin/users"
@@ -84,6 +93,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     And the page shows "User activated successfully."
     And the row of "nimal_01" contains "Deactivate"
 
+  # Check that a logged-in Client is logged out after being deactivated.
   Scenario: TC_USER_UI_10 Verify logged-in client session ended by deactivation
     Given the account nimal_01 is "Active"
     And I am logged in to the Client app as "nimal_01"
@@ -94,6 +104,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     Then I am on "/client/login"
     And the page shows "Your account is inactive. Please contact support."
 
+  # Check that plants can still be viewed as a guest when the Client's account is inactive.
   Scenario: TC_USER_UI_11 Verify inactive client browses as Guest
     Given the account nimal_01 is "Inactive"
     When I open "/client/plants"
@@ -102,6 +113,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     And the element "[data-testid='header-login']" is shown
     And the element "[data-testid='header-register']" is shown
 
+  # Check that the sales of an inactive Client are still shown in the Sales list.
   Scenario: TC_USER_UI_12 Verify inactive client sales still in Admin list
     Given the account nimal_01 is "Inactive"
     When I open "/admin/sales"
@@ -109,6 +121,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     Then column 1 of the sales table is "Mint" in order
     And the row of "Mint" contains "nimal_01"
 
+  # Check that the Dashboard shows the correct counts and revenue.
   Scenario: TC_USER_UI_13 Verify Dashboard summary counts
     Given the account nimal_01 is "Active"
     When I open "/admin/dashboard"
@@ -123,6 +136,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
       | dashboard-active-users    | 2     |
       | dashboard-inactive-users  | 0     |
 
+  # Check that the Dashboard counts match the totals on the list pages.
   Scenario: TC_USER_UI_14 Verify Dashboard counts match lists
     When I open "/admin/dashboard"
     Then the dashboard shows these counts
@@ -140,6 +154,7 @@ Feature: Users and Dashboard UI (224203E Viduranga G.J.S.)
     When I open "/admin/users"
     Then the element "#list-summary" contains "of 2"
 
+  # Check that only the menu item of the open page is highlighted.
   Scenario: TC_USER_UI_15 Verify navigation highlights active page
     When I open "/admin/dashboard"
     Then only the menu item "Dashboard" is highlighted
