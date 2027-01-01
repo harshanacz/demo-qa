@@ -1,5 +1,6 @@
 const { Given, Then } = require('@badeball/cypress-cucumber-preprocessor');
 const { adminToken, api } = require('../api');
+const categoryForm = require('../pages/CategoryFormPage');
 
 const EXTRA = ['Cat01', 'Cat02', 'Cat03', 'Cat04', 'Cat05'];
 
@@ -19,10 +20,9 @@ Then('the extra categories are removed', () => {
   });
 });
 
-const labels = (o) => [...o].map((x) => x.innerText.trim());
 Then('the {string} list offers {string}', (id, list) => {
-  cy.get(`#${id} option`).should((o) => list.split(',').forEach((v) => expect(labels(o)).to.include(v)));
+  categoryForm.options(id).should((o) => list.split(',').forEach((v) => expect(categoryForm.optionLabels(o)).to.include(v)));
 });
 Then('the {string} list does not offer {string}', (id, list) => {
-  cy.get(`#${id} option`).should((o) => list.split(',').forEach((v) => expect(labels(o)).not.to.include(v)));
+  categoryForm.options(id).should((o) => list.split(',').forEach((v) => expect(categoryForm.optionLabels(o)).not.to.include(v)));
 });
