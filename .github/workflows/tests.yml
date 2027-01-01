@@ -1,0 +1,61 @@
+name: Cypress tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Colombo
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: qa_training_app
+          MYSQL_USER: qa_user
+          MYSQL_PASSWORD: Qa@12345
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Start the application
+        run: |
+          cd resources
+          nohup java -jar qa-training-app.jar > "$RUNNER_TEMP/app.log" 2>&1 &
+          for i in $(seq 60); do
+            curl -fs http://localhost:8080/api/health > /dev/null && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/app.log"
+          exit 1
+
+      - run: npm ci
+
+      # 17 scenarios fail because of bugs in the application (see README), so this step ends red.
+      - run: npm test
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-report
+          path: |
+            reports/
+            cypress/screenshots/
+          if-no-files-found: ignore

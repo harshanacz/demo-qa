@@ -1,0 +1,31 @@
+{
+  "name": "qa-automation",
+  "private": true,
+  "scripts": {
+    "app": "cd resources && java -jar qa-training-app.jar",
+    "open": "cypress open",
+    "test": "cypress run",
+    "test:cases": "cypress run --spec \"cypress/e2e/access/*.feature,cypress/e2e/categories/*.feature,cypress/e2e/client/*.feature,cypress/e2e/plants/*.feature,cypress/e2e/sales/*.feature,cypress/e2e/users/*.feature\"",
+    "test:bugs": "cypress run --spec \"cypress/e2e/exploratory/*.feature\"",
+    "test:sales": "cypress run --spec \"cypress/e2e/sales/*.feature\"",
+    "test:access": "cypress run --spec \"cypress/e2e/access/*.feature\"",
+    "test:categories": "cypress run --spec \"cypress/e2e/categories/*.feature\"",
+    "test:plants": "cypress run --spec \"cypress/e2e/plants/*.feature\"",
+    "test:users": "cypress run --spec \"cypress/e2e/users/*.feature\"",
+    "test:client": "cypress run --spec \"cypress/e2e/client/*.feature\""
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/support/step_definitions/**/*.js",
+    "html": {
+      "enabled": true,
+      "output": "reports/report.html"
+    }
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "cypress": "^16.7.0",
+    "esbuild": "^0.28.2",
+    "mysql2": "^3.27.0"
+  }
+}
