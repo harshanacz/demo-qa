@@ -30,6 +30,12 @@
     npm run test:bugs   # only the 9 exploratory bugs
     npm run open        # watch it run in the browser
 
+## Jenkins
+`Jenkinsfile` has 3 stages: Install, Start the application, Test. The report and screenshots are saved with each build.
+- Start Jenkins on another port, because the application uses 8080: `jenkins-lts --httpPort=9090`
+- Create a Pipeline job with "Pipeline script from SCM", this repository and the script path `Jenkinsfile`, then click Build Now.
+- The Test stage is red: 172 passed and 17 failed (the bugs below).
+
 ## GitHub Actions
 `.github/workflows/tests.yml` runs all 189 scenarios on every push to main (or from the Actions tab).
 - It runs the application from `resources/`.
